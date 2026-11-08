@@ -1,6 +1,6 @@
 {
   "name": "minecraft-data",
-  "version": "3.119.0-minus.1",
+  "version": "3.119.0-minus.2",
   "description": "Skycraft's copy of node-minecraft-data with the data vendored and our own protocol-data fixes",
   "main": "index.js",
   "tonicExampleFilename": "example.js",
