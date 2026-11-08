@@ -1,33 +1,57 @@
-# node-minecraft-data
+<h1 align="center">MinusData</h1>
 
-[![NPM version](https://badge.fury.io/js/minecraft-data.svg)](http://badge.fury.io/js/minecraft-data)
-[![Tonic](https://img.shields.io/badge/tonic-try%20it-blue.svg)](https://tonicdev.com/npm/minecraft-data)
-[![Build Status](https://github.com/PrismarineJS/node-minecraft-data/workflows/CI/badge.svg)](https://github.com/PrismarineJS/node-minecraft-data/actions?query=workflow%3A%22CI%22)
-[![Try it on gitpod](https://img.shields.io/badge/try-on%20gitpod-brightgreen.svg)](https://gitpod.io/#https://github.com/PrismarineJS/node-minecraft-data)
+<p align="center">
+  Skycraft's copy of <a href="https://github.com/PrismarineJS/node-minecraft-data">node-minecraft-data</a> with the
+  Minecraft data committed in the repository and our own protocol-data fixes.
+</p>
 
-`node-minecraft-data` provides easy access to [minecraft-data](https://github.com/PrismarineJS/minecraft-data) in node.js.
+<p align="center">
+  <a href="#install">Install</a>&nbsp;·&nbsp;
+  <a href="#what-is-different-from-node-minecraft-data">Differences</a>&nbsp;·&nbsp;
+  <a href="#documentation">Documentation</a>&nbsp;·&nbsp;
+  <a href="NOTICE.md">License and notice</a>
+</p>
 
-The objective of this module is to make easier to look for information in `minecraft-data` in node.
+MinusData is **private to Skycraft**. It installs under the name `minecraft-data`, so `minecraft-protocol`,
+`prismarine-*` and [MinusVersion](https://github.com/SkycraftDevelopment/minusversion) use it without code changes.
+It started as a copy of `node-minecraft-data` 3.119.0 and keeps its API; what changes is that the data (the packet
+definitions, blocks, items...) lives in this repository and we fix it as soon as our servers hit a problem.
 
-## Features
+## Install
 
-This package allows the lookup of blocks, items, entities, etc. by name, id, etc., and for the easy lookup of other data.
+Pin a release tag as a direct dependency and override the transitive ones (npm reads `overrides` only from the root
+project, so a project that depends on MinusVersion repeats both lines):
 
-## Example
-
-```js
-const minecraftData = require('minecraft-data')
-// or for es6: import minecraftData from 'minecraft-data';
-
-const mcData = minecraftData('1.19')
-
-console.log(mcData.blocksByName['stone']) // Information for "Stone"
-console.log(mcData.windows['minecraft:brewing_stand']) // Information for the "Brewing Stand" GUI
-console.log(mcData.version) // Information about the current version
-console.log(mcData.effectsByName['Haste']) // Information for the "Haste" effect
+```json
+"dependencies": { "minecraft-data": "github:nadezhdkov/minusdata#v3.119.0-minus.1" },
+"overrides": { "minecraft-data": "$minecraft-data" }
 ```
+
+The repository is private: the machine (and CI) needs GitHub access to it, and npm 12 needs `allow-git=all`
+([`docs/development/local-environment.md`](docs/development/local-environment.md)).
+
+## What is different from node-minecraft-data
+
+- **Data vendored** instead of a git submodule, so a `github:` install is complete ([ADR-0001](docs/decisions/0001-own-copy-with-vendored-data.md)).
+- **Fixes** to packet definitions, each with a real packet dump as a test ([`docs/operations/compatibility.md`](docs/operations/compatibility.md)).
+- **Version line** `<upstream>-minus.N` ([ADR-0002](docs/decisions/0002-version-line.md)).
+- Upstream's publish and release workflows are removed; CI is ours.
+
+## Development
+
+```bash
+make install && make setup && make check
+```
+
+Everything goes through the `Makefile` (`make help`). Agents and humans follow `AGENTS.md` and `.agents/rules/`.
 
 ## Documentation
 
-* See [doc/api.md](doc/api.md)
-* See [doc/history.md](doc/history.md)
+- [`docs/architecture/overview.md`](docs/architecture/overview.md): how the pieces fit.
+- [`docs/decisions/`](docs/decisions/): ADRs.
+- [`docs/development/`](docs/development/): workflow, upstream sync, releasing, local environment.
+- [`docs/operations/`](docs/operations/): consumers and compatibility.
+- [`docs/reference/upstream-readme.md`](docs/reference/upstream-readme.md): upstream's README (API usage).
+- [`changelog/`](changelog/): what changed per release.
+
+Licensed under the MIT license of the upstream project ([`LICENSE`](LICENSE), [`NOTICE.md`](NOTICE.md)).
