@@ -9,6 +9,17 @@ Upstream: `https://github.com/PrismarineJS/node-minecraft-data` (remote `upstrea
 - When upstream adds a Minecraft version we need.
 - Otherwise about once a month: `make upstream-fetch && make upstream-log`.
 
+## Monthly check
+
+The *Upstream check* workflow (`.github/workflows/upstream-check.yml`, the 1st of each month 09:00 UTC, or run it by hand
+from the Actions tab) runs `tools/upstream-check.js`. If `upstream/master` has commits we lack, it opens **one** issue
+labelled `upstream-sync` listing them (and edits it on the next run), together with the commit of
+`PrismarineJS/minecraft-data` that upstream's submodule now points to and the one our vendored data is based on
+(`package.json` `upstream.dataCommit`). When we are up to date it closes that issue. It only reads history and edits
+that issue: it never merges, pushes or touches branches. A sync is still done by hand with the steps below.
+
+Locally, `make upstream-check` prints the issue it would write, without calling GitHub.
+
 ## How
 
 ```bash
