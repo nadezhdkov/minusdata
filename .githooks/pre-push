@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Blocks direct pushes to minus and any push to the upstream remote. Changes reach main through reviewed PRs.
+remote="$1"
+if [ "$remote" = "upstream" ]; then
+	echo "pre-push: never push to upstream (PrismarineJS). Offer fixes through a personal fork." >&2; exit 1
+fi
+while read -r local_ref local_sha remote_ref remote_sha; do
+	if [ "$remote_ref" = "refs/heads/minus" ]; then
+		echo "pre-push: direct push to minus is blocked. Open a PR." >&2; exit 1
+	fi
+done
+exit 0

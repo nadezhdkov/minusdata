@@ -1,7 +1,7 @@
 {
   "name": "minecraft-data",
-  "version": "3.119.0",
-  "description": "Provide easy access to minecraft data in node.js",
+  "version": "3.119.0-minus.1",
+  "description": "Skycraft's copy of node-minecraft-data with the data vendored and our own protocol-data fixes",
   "main": "index.js",
   "tonicExampleFilename": "example.js",
   "scripts": {
@@ -11,7 +11,8 @@
     "test": "npm run generate:types && npm run generate:data && npm run lint && npm run test:types && mocha",
     "lint": "standard",
     "prepare": "npm run generate:data && npm run generate:types",
-    "fix": "standard --fix"
+    "fix": "standard --fix",
+    "check": "standard && mocha --exit"
   },
   "standard": {
     "ignore": [
@@ -20,7 +21,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git@github.com:PrismarineJS/node-minecraft-data.git"
+    "url": "git+https://github.com/nadezhdkov/minusdata.git"
   },
   "keywords": [
     "minecraft",
@@ -30,7 +31,7 @@
   "author": "Romain Beaumont <romain.rom1@gmail.com>",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/PrismarineJS/node-minecraft-data/issues"
+    "url": "https://github.com/nadezhdkov/minusdata/issues"
   },
   "devDependencies": {
     "minecraft-data": ".",
@@ -39,7 +40,19 @@
     "minecraft-packets": "^1.4.0",
     "mocha": "^11.0.1",
     "standard": "^17.0.0",
-    "typescript": "~5.9.2"
+    "typescript": "~5.9.2",
+    "minecraft-protocol": "^1.68.0"
   },
-  "dependencies": {}
+  "dependencies": {},
+  "upstream": {
+    "project": "https://github.com/PrismarineJS/node-minecraft-data",
+    "release": "3.119.0",
+    "commit": "1cdd2d1",
+    "dataProject": "https://github.com/PrismarineJS/minecraft-data",
+    "dataCommit": "bd8b5c6"
+  },
+  "overrides": {
+    "minecraft-data": "$minecraft-data"
+  },
+  "private": true
 }

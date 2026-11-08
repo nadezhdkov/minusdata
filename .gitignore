@@ -4,3 +4,6 @@ package-lock.json
 index.d.ts
 typings/test-typings.js
 .vscode
+
+# open discussions, local only until they become an ADR
+docs/discussions/
